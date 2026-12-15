@@ -1,6 +1,6 @@
-# Aether-Link: Subterranean Rescue Telemetry, Link Adaptation & Embedded DSP Suite
+# Aether-Link: Subterranean Rescue Telemetry, Adaptive LoRa & Embedded DSP Suite
 
-An end-to-end embedded systems, wireless protocol, and cloud telemetry engineering suite designed for GPS- and cellular-denied subterranean rescue operations (caves, mines, tunnels, and collapsed structures). The repository aggregates three interdependent subsystems spanning bare-metal/real-time ARM Cortex-M4 signal processing, closed-loop sub-GHz LoRa link adaptation, and multi-hop cloud command telemetry.
+An end-to-end embedded systems, wireless protocol, and cloud telemetry engineering stack designed for GPS- and cellular-denied subterranean rescue operations (caves, mines, tunnels, and collapsed structures). The repository integrates three interdependent subsystems spanning real-time deterministic ARM Cortex-M4 signal processing, closed-loop sub-GHz LoRa link adaptation, and multi-hop cloud command telemetry.
 
 ---
 
