@@ -1,0 +1,14 @@
+# Build artifacts & IDE metadata
+*.bin
+*.elf
+*.hex
+*.o
+.vscode/
+.pio/
+Debug/
+Release/
+build/
+
+# OS clutter
+Thumbs.db
+.DS_Store

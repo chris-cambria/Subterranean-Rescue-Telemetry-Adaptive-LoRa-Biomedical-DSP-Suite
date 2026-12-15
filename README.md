@@ -1,0 +1,24 @@
+# Aether-Link: Subterranean Rescue Telemetry, Link Adaptation & Embedded DSP Suite
+
+An end-to-end embedded systems, wireless protocol, and cloud telemetry engineering suite designed for GPS- and cellular-denied subterranean rescue operations (caves, mines, tunnels, and collapsed structures). The repository aggregates three interdependent subsystems spanning bare-metal/real-time ARM Cortex-M4 signal processing, closed-loop sub-GHz LoRa link adaptation, and multi-hop cloud command telemetry.
+
+---
+
+## System Architecture Overview
+
+```text
+[Wearable Rescuer Node] ──(433 MHz LoRa, hop=0)──► [LoRa Mesh Relay Node] ──(hop=1, RSSI tagged)──┐
+   │  • ESP32 + SX1278                                                                           ▼
+   │  • MAX30102 (HR / SpO2)                                                         [Surface MQTT Gateway]
+   │  • MPU-6050 (IMU Fall Detect)                                                      │  • ESP32 + SX1278
+   │  • 4x Tactical Status Buttons                                                      │  • Wi-Fi + TLS (Port 8883)
+   └─────────────────────────(Direct Path, hop=0)───────────────────────────────────────┘
+                                                                                        │
+                                                                                        ▼
+                                                                              [HiveMQ Cloud Broker]
+                                                                                        │
+                                                                                        ▼
+                                                                          [Node-RED Base Station Engine]
+                                                                            ├──► Live Leaflet Sector Map & UI
+                                                                            ├──► AWS DynamoDB (Time-Series Audit)
+                                                                            └──► AWS SNS (Edge-Triggered Alerts)
